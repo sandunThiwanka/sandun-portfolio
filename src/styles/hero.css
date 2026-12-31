@@ -332,7 +332,7 @@
   animation: slide-tool-logos 32s linear infinite;
 }
 
-.tools-marquee__viewport[data-paused="true"] .tools-marquee__track {
+.tools-marquee__viewport[data-visible="false"] .tools-marquee__track {
   animation-play-state: paused;
 }
 
@@ -383,5 +383,5 @@
 }
 
 .portfolio-shell[data-motion="reduced"] {
-  & * { animation: none !important; transition: none !important; }
+  & *:not(.tools-marquee__track) { animation: none !important; transition: none !important; }
 }

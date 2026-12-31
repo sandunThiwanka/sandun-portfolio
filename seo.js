@@ -52,7 +52,7 @@ export function portfolioSeo() {
         </main>`;
         return html
           .replace("<!-- portfolio-structured-data -->", `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>`)
-          .replace("<!-- portfolio-content -->", body);
+          .replace("<!-- portfolio-content -->", `<noscript>${body}</noscript>`);
       },
     },
   };

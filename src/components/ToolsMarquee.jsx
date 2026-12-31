@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { usePortfolioReducedMotion } from "../usePortfolioReducedMotion";
 
@@ -13,9 +13,21 @@ const toolLogos = {
 };
 
 export default function ToolsMarquee({ label, tools }) {
-  const [paused, setPaused] = useState(false);
   const reduced = usePortfolioReducedMotion();
-  const autoplay = !reduced && tools.length > 1;
+  const [playPreference, setPlayPreference] = useState(null);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef(null);
+  const autoplay = tools.length > 1 && (playPreference ?? !reduced);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   function renderTools() {
     return tools.map(({ name, code }, index) => {
@@ -35,23 +47,23 @@ export default function ToolsMarquee({ label, tools }) {
 
   if (!tools.length) return null;
   return (
-    <section className="tools-marquee" aria-labelledby="tool-marquee-title">
+    <section ref={sectionRef} className="tools-marquee" aria-labelledby="tool-marquee-title">
       <div className="tools-marquee__heading">
         <h3 id="tool-marquee-title">{label}</h3>
-        {autoplay && (
+        {tools.length > 1 && (
           <button
             type="button"
-            onClick={() => setPaused(value => !value)}
-            aria-label={paused ? "Play tool slider" : "Pause tool slider"}
+            onClick={() => setPlayPreference(!autoplay)}
+            aria-label={autoplay ? "Pause tool slider" : "Play tool slider"}
           >
-            {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+            {autoplay ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
           </button>
         )}
       </div>
       <div
         className="tools-marquee__viewport"
         data-autoplay={autoplay}
-        data-paused={paused}
+        data-visible={inView}
         tabIndex={autoplay ? undefined : 0}
       >
         <div className="tools-marquee__track">

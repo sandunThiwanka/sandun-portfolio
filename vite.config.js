@@ -4,13 +4,15 @@ import { portfolioSeo } from "./seo.js";
 import adminHandler from "./api/admin.js";
 
 function localAdminApi() {
-  const install = (server) => server.middlewares.use((req, res, next) => {
-    if (req.url?.split("?")[0] !== "/api/admin") return next();
-    adminHandler(req, res).catch(() => {
-      if (!res.headersSent) res.statusCode = 500;
-      res.end();
+  const install = (server) => {
+    server.middlewares.use((req, res, next) => {
+      if (req.url?.split("?")[0] !== "/api/admin") return next();
+      adminHandler(req, res).catch(() => {
+        if (!res.headersSent) res.statusCode = 500;
+        res.end();
+      });
     });
-  });
+  };
   return { name: "local-admin-api", configureServer: install, configurePreviewServer: install };
 }
 
