@@ -26,7 +26,7 @@ export default function Testimonials() {
                 <blockquote className="flex h-full flex-col justify-between">
                   <div>
                     <Quote
-                      className="h-6 w-6 text-accent transition-transform duration-300 group-hover:scale-110"
+                      className="card-emphasis h-6 w-6 text-accent transition-transform duration-300 group-hover:scale-110"
                       aria-hidden="true"
                     />
                     <p className="mt-5 text-[15px] leading-relaxed text-text/80 sm:text-base">

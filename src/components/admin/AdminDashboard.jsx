@@ -57,7 +57,7 @@ const TAB_COMPONENTS = {
  * managing projects/services/testimonials, inspecting inbox submissions,
  * customizing theme tokens, and exporting updated content.js / JSON backups.
  */
-export default function AdminDashboard({ onExit }) {
+export default function AdminDashboard({ onExit, onLogout }) {
   const {
     content,
     messages,
@@ -141,6 +141,10 @@ export default function AdminDashboard({ onExit }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={onLogout}
+              className="rounded-full border border-text/20 px-4 py-2 text-xs font-semibold hover:border-accent">
+              Sign out
+            </button>
             <input
               ref={importRef}
               type="file"

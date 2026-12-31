@@ -24,6 +24,31 @@ npm run preview
 
 ## How to Customize
 
+### Owner sign-in
+
+The footer no longer links to the dashboard. Open `/#admin` directly to sign in.
+Authentication is handled by the server endpoint at `/api/admin`. The password
+and session signing key must be configured before sign-in works.
+
+In Vercel, open **Project → Settings → Environment Variables** and add
+`ADMIN_PASSWORD` (at least 12 characters, ideally a long unique password) and
+`ADMIN_SESSION_SECRET` (at least 32 random characters). Redeploy after saving.
+Generate a signing key locally with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+For local development, put these values in an ignored `.env.local` file and
+restart Vite. Never commit the values or prefix them with `VITE_`.
+Sign-in uses a signed, HttpOnly, SameSite session cookie that expires after
+eight hours. Configure a rate limit for POST requests to `/api/admin` in
+Vercel Firewall for additional brute-force protection.
+
+Dashboard edits still save to the current browser. To publish changes to
+everyone, export `content.js`, update `src/data/content.js`, and push the
+change to GitHub. The dashboard does not provide server-side content storage.
+
 ### Option A: Built-In Admin Dashboard (No Code)
 Click the **Admin** button in the footer (or navigate to `/#admin`) to open the built-in **Portfolio Admin Dashboard**:
 

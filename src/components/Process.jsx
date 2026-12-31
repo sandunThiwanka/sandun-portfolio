@@ -24,7 +24,7 @@ export default function Process() {
                 <div className="flex h-full flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 font-heading text-xs font-bold text-accent transition-transform duration-300 group-hover:scale-110">
+                      <span className="card-emphasis inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 font-heading text-xs font-bold text-accent transition-transform duration-300 group-hover:scale-110">
                         {item.step}
                       </span>
                       {idx < steps.length - 1 && (

@@ -26,18 +26,19 @@ export default function Projects() {
           {items.map((project, idx) => (
             <Reveal key={project.id} delay={idx * 0.08}>
               <LiquidCard className="rounded-[24px] border border-text/[0.08] bg-text/[0.04] transition-colors duration-300 hover:border-accent/40 hover:shadow-accent-glow">
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="block">
+                <a href={project.link} target="_blank" rel="noopener noreferrer" className="block"
+                  aria-label={`${viewLabel} — ${project.title} (opens in a new tab)`}>
                   <div className="relative aspect-[808/632] w-full overflow-hidden bg-bg">
                     <img
                       src={project.image}
                       alt={project.alt}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      className="card-image h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
 
                     {/* Subtle dark gradient + View project overlay */}
                     <div
-                      className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-bg/90 via-bg/20 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                      className="project-link-overlay pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-bg/90 via-bg/20 to-transparent p-6 transition-opacity duration-300"
                       aria-hidden="true"
                     >
                       <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 font-heading text-xs font-semibold text-text shadow-accent-glow">
@@ -49,7 +50,7 @@ export default function Projects() {
 
                   <div className="flex items-start justify-between gap-4 border-t border-text/[0.08] p-6 sm:p-7">
                     <div>
-                      <h3 className="font-heading text-xl font-bold tracking-tight text-text transition-colors group-hover:text-accent sm:text-2xl">
+                      <h3 className="card-title font-heading text-xl font-bold tracking-tight text-text transition-colors group-hover:text-accent sm:text-2xl">
                         {project.title}
                       </h3>
                       <p className="mt-1.5 text-sm text-text/60">

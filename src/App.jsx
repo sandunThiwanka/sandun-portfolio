@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { previewMotion, usePortfolioReducedMotion } from "./usePortfolioReducedMotion";
 import { MotionConfig } from "framer-motion";
 import { ContentProvider } from "./context/ContentContext";
@@ -12,7 +12,9 @@ import Testimonials from "./components/Testimonials";
 import CTA from "./components/CTA";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import AdminDashboard from "./components/admin/AdminDashboard";
+import AdminAccess from "./components/admin/AdminAccess";
+
+const AdminDashboard = lazy(() => import("./components/admin/AdminDashboard"));
 
 function PortfolioView() {
   const reduced = usePortfolioReducedMotion();
@@ -33,17 +35,21 @@ function PortfolioView() {
     return () => window.removeEventListener("hashchange", syncHash);
   }, []);
 
-  const openAdmin = () => {
-    window.location.hash = "#admin";
-  };
-
   const exitAdmin = () => {
     window.location.hash = "#home";
     window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   if (isAdmin) {
-    return <AdminDashboard onExit={exitAdmin} />;
+    return (
+      <AdminAccess onExit={exitAdmin}>
+        {(onLogout) => (
+          <Suspense fallback={<p className="p-8">Loading dashboard…</p>}>
+            <AdminDashboard onExit={exitAdmin} onLogout={onLogout} />
+          </Suspense>
+        )}
+      </AdminAccess>
+    );
   }
 
   return (
@@ -59,7 +65,7 @@ function PortfolioView() {
         <CTA />
         <Contact />
       </main>
-      <Footer onOpenAdmin={openAdmin} />
+      <Footer />
     </div>
   );
 }

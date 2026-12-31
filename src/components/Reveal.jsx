@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { usePortfolioReducedMotion } from "../usePortfolioReducedMotion";
 
 export function Reveal({ children, delay = 0, y = 20, className = "", immediate = false }) {
@@ -19,8 +20,35 @@ export function Reveal({ children, delay = 0, y = 20, className = "", immediate 
 }
 
 export function LiquidCard({ children, className = "" }) {
+  const cardRef = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const touch = window.matchMedia("(hover: none), (pointer: coarse)");
+    let observer;
+    const observe = () => {
+      observer?.disconnect();
+      setInView(false);
+      if (!touch.matches || !("IntersectionObserver" in window) || !cardRef.current) return;
+      // Activate cards around the middle of the screen as the user scrolls.
+      const inset = Math.round(window.innerHeight * 0.25);
+      observer = new IntersectionObserver(([entry]) => {
+        setInView(entry.isIntersecting);
+      }, { rootMargin: `-${inset}px 0px -${inset}px 0px`, threshold: 0 });
+      observer.observe(cardRef.current);
+    };
+    observe();
+    touch.addEventListener("change", observe);
+    window.addEventListener("resize", observe);
+    return () => {
+      observer?.disconnect();
+      touch.removeEventListener("change", observe);
+      window.removeEventListener("resize", observe);
+    };
+  }, []);
+
   return (
-    <div className={"glass-card group relative overflow-hidden " + className}>
+    <div ref={cardRef} className={"glass-card group relative overflow-hidden " + (inView ? "is-in-view " : "") + className}>
       <div className="relative z-10 h-full">{children}</div>
     </div>
   );
