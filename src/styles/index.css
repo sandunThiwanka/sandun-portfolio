@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-accent: #096CED;
+  --color-bg: #0D0D10;
+  --color-text: #F5F6F8;
+
+  /* RGB channels backing Tailwind opacity utilities (strictly the same 3 colors) */
+  --color-accent-rgb: 9 108 237;
+  --color-bg-rgb: 13 13 16;
+  --color-text-rgb: 245 246 248;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: var(--color-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle dotted grid using only --color-text-rgb at low opacity */
+.bg-dotted-grid {
+  background-image: radial-gradient(
+    rgb(var(--color-text-rgb) / 0.11) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+}
+
+/* Organic liquid blob morphing for cursor & ambient orbs */
+@keyframes liquid-morph {
+  0%,
+  100% {
+    border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  }
+  33% {
+    border-radius: 42% 58% 48% 52% / 62% 40% 60% 38%;
+  }
+  66% {
+    border-radius: 54% 46% 38% 62% / 42% 56% 44% 58%;
+  }
+}
+
+.animate-liquid-morph {
+  animation: liquid-morph 6s ease-in-out infinite;
+}
+
+/* Slow ambient background gradient drift */
+@keyframes ambient-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-3%, 3%, 0) scale(0.96);
+  }
+}
+
+.animate-ambient-float {
+  animation: ambient-float 14s ease-in-out infinite;
+}
+
+/* Marquee animation — pauses on hover and disables under reduced motion */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-liquid-morph,
+  .animate-ambient-float {
+    animation: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}

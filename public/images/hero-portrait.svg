@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <defs>
+    <linearGradient id="rimLight" x1="220" y1="170" x2="580" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#096CED" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#F5F6F8" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#096CED" stop-opacity="0.15" />
+    </linearGradient>
+    <linearGradient id="bodyHighlight" x1="400" y1="180" x2="400" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F6F8" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#F5F6F8" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#0D0D10" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Strictly 3-color palette (#0D0D10, #096CED, #F5F6F8) with transparent canvas -->
+  <circle cx="400" cy="295" r="118" fill="#0D0D10" />
+  <circle cx="400" cy="295" r="118" fill="url(#bodyHighlight)" stroke="url(#rimLight)" stroke-width="2.5" />
+
+  <path
+    d="M350 400H450V490C450 515 430 535 400 535C370 535 350 515 350 490V400Z"
+    fill="#0D0D10"
+  />
+  <path
+    d="M128 960C144 655 248 515 400 515C552 515 656 655 672 960H128Z"
+    fill="#0D0D10"
+  />
+  <path
+    d="M128 960C144 655 248 515 400 515C552 515 656 655 672 960H128Z"
+    fill="url(#bodyHighlight)"
+    stroke="url(#rimLight)"
+    stroke-width="2.5"
+  />
+  <path
+    d="M335 520L400 665L465 520"
+    stroke="#F5F6F8"
+    stroke-opacity="0.18"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M400 545L384 680L400 725L416 680L400 545Z"
+    fill="#F5F6F8"
+    fill-opacity="0.08"
+  />
+</svg>
