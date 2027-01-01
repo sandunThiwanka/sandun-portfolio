@@ -1,6 +1,6 @@
 export const content = {
   "site": {
-    "name": "Sandun Jayawardhana",
+    "name": "Sandun Thiwanka",
     "logoText": "Sandun.",
     "role": "Creative Designer",
     "education": "BICT in Multimedia Technology, University of Sri Jayewardenepura",
@@ -44,7 +44,7 @@ export const content = {
     "ctaLabel": "Get in touch",
     "ctaHref": "#contact",
     "image": "/images/sandun-960.webp",
-    "imageAlt": "Portrait of Sandun Jayawardhana",
+    "imageAlt": "Portrait of Sandun Thiwanka",
     "specialties": [
       {
         "number": "#01",
@@ -297,7 +297,7 @@ export const content = {
     }
   ],
   "footer": {
-    "copyright": "© 2026 Sandun Jayawardhana",
+    "copyright": "© 2026 Sandun Thiwanka",
     "note": "Creative Designer · Homagama, Sri Lanka",
     "adminLabel": "Admin",
     "backToTopLabel": "Back to top"

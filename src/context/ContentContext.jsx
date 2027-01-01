@@ -221,7 +221,7 @@ export function ContentProvider({ children }) {
   const clearMessages = () => setMessages([]);
 
   const exportContentJs = () => {
-    const serialized = `/**\n * Centralized content configuration for Sandun Jayawardhana's portfolio.\n * Generated from the built-in Admin Dashboard.\n */\nexport const content = ${JSON.stringify(
+    const serialized = `/**\n * Centralized content configuration for Sandun Thiwanka's portfolio.\n * Generated from the built-in Admin Dashboard.\n */\nexport const content = ${JSON.stringify(
       content,
       null,
       2
