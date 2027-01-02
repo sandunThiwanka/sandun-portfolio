@@ -21,7 +21,7 @@ export default function Navbar() {
 
   return (
     <header className="portfolio-nav sticky top-0 z-50 bg-[#050911]">
-      <div className="portfolio-nav__frame relative flex min-h-[4.25rem] items-center justify-between gap-4 px-[3.7%]">
+      <div className="portfolio-nav__frame relative flex items-center justify-between gap-4 px-[3.7%]">
         <a onClick={() => setMobileOpen(false)} href="#home" className="font-heading text-xl font-extrabold tracking-tight text-white">
           {content.site.logoText}
         </a>
